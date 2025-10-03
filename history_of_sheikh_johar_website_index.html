@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>History of Sheikh Johar</title>
+  <meta name="description" content="A concise, responsive single-file website about the history of Sheikh Johar." />
+  <style>
+    :root{--accent:#0f62fe;--bg:#f7f9fc;--card:#ffffff;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,#0f62fe22,transparent);padding:28px 20px}
+    .container{max-width:980px;margin:0 auto;padding:20px}
+    h1{font-size:clamp(1.6rem,2.6vw,2.6rem);margin:0 0 6px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .grid{display:grid;gap:16px}
+    .two{grid-template-columns:1fr 320px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,0.06)}
+    nav a{margin-right:12px;color:var(--accent);text-decoration:none;font-weight:600}
+
+    /* timeline */
+    .timeline{border-left:3px solid rgba(15,98,254,0.12);padding-left:18px}
+    .event{position:relative;padding:14px 0}
+    .event:before{content:'';position:absolute;left:-31px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--accent)}
+    .event h3{margin:0 0 6px;font-size:1.05rem}
+    .event time{display:block;color:var(--muted);font-size:0.9rem}
+    .muted{color:var(--muted)}
+
+    footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:0.9rem}
+
+    /* responsiveness */
+    @media (max-width:880px){.two{grid-template-columns:1fr}.container{padding:12px}}
+    /* small utilities */
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;font-weight:600}
+    img.responsive{max-width:100%;height:auto;border-radius:8px}
+    dl{margin:0}
+    dt{font-weight:700}
+    dd{margin:0 0 12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Top">
+        <a href="#about">About</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="hero">
+      <div class="grid two">
+        <div>
+          <h1>History of Sheikh Johar</h1>
+          <p class="lead">A short, well-structured account of Sheikh Johar’s life and legacy. Use this starter site to expand, add images and primary-source citations.</p>
+          <p><a class="btn" href="#timeline">Explore timeline</a></p>
+        </div>
+        <aside class="card" style="background:transparent;box-shadow:none;padding:0">
+          <img alt="Sheikh Johar — portrait placeholder" class="responsive" src="https://via.placeholder.com/320x200.png?text=Portrait+placeholder">
+        </aside>
+      </div>
+    </section>
+
+    <section class="card" id="about" style="margin-top:16px">
+      <h2>About</h2>
+      <p class="muted">Add a short biography paragraph here. Replace this placeholder text with verified facts, dates, and attributions. Keep paragraphs short for readability.</p>
+      <dl>
+        <dt>Full name</dt>
+        <dd>Sheikh Johar (replace with actual full name)</dd>
+        <dt>Born</dt>
+        <dd>Year / Place</dd>
+        <dt>Known for</dt>
+        <dd>Short description of major achievements or historical significance</dd>
+      </dl>
+    </section>
+
+    <section class="card" id="timeline" style="margin-top:16px">
+      <h2>Timeline</h2>
+      <div class="timeline" id="timeline-list">
+        <!-- Sample events: replace or expand -->
+        <article class="event">
+          <h3>Early life and background</h3>
+          <time>c. 18xx — Put exact date here</time>
+          <p class="muted">A brief note summarizing early life. Replace with sourced facts.</p>
+        </article>
+
+        <article class="event">
+          <h3>Key achievement or event</h3>
+          <time>c. 19xx</time>
+          <p class="muted">Short description of the event, significance and impact.</p>
+        </article>
+
+        <article class="event">
+          <h3>Later years and legacy</h3>
+          <time>Year — Year</time>
+          <p class="muted">How Sheikh Johar is remembered. Add monuments, writings, or descendants where relevant.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" id="sources" style="margin-top:16px">
+      <h2>Sources & further reading</h2>
+      <p class="muted">List primary and secondary sources here. For historical pages, add links to scanned documents or reputable archives.</p>
+      <ul>
+        <li><a href="#">Source 1 — Replace with citation</a></li>
+        <li><a href="#">Source 2 — Replace with citation</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>Built with ♥ — starter single-file site. Edit freely.</small>
+    </div>
+  </footer>
+
+  <script>
+    // small helper: load timeline items from a JSON blob if present
+    (function(){
+      const TIMELINE_JSON = null; // replace with a JSON URL or an inline array
+      if(!TIMELINE_JSON) return;
+      fetch(TIMELINE_JSON).then(r=>r.json()).then(data=>{
+        const el=document.getElementById('timeline-list');
+        el.innerHTML='';
+        data.forEach(item=>{
+          const art=document.createElement('article'); art.className='event';
+          art.innerHTML=`<h3>${item.title}</h3><time>${item.date}</time><p class='muted'>${item.description}</p>`;
+          el.appendChild(art);
+        })
+      }).catch(()=>{})
+    })();
+  </script>
+</body>
+</html>
